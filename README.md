@@ -69,7 +69,7 @@ Automatically upgrades installed packages:
 - **Bash**: `/etc/profile.d/brew.sh` - Automatically configures Homebrew environment
 - **Fish**: `/usr/share/fish/vendor_conf.d/ublue-brew.fish` - Fish shell support
 - **Bash Completion**: `/etc/profile.d/brew-bash-completion.sh`
-- **User session PATH**: `/usr/lib/systemd/user-environment-generators/40-homebrew-path` - Appends existing Homebrew binary directories to the systemd user environment for GUI applications and user services that inherit it. Existing PATH entries retain their order, and the root user manager is excluded.
+- **User session PATH**: `/usr/lib/systemd/user-environment-generators/40-homebrew-path` - Appends Homebrew binary directories to the systemd user environment for GUI applications and user services that inherit it. Existing PATH entries retain their order, and the root user manager is excluded.
 
 ### Configuration Files
 - **Security Limits**: `/etc/security/limits.d/30-brew-limits.conf`

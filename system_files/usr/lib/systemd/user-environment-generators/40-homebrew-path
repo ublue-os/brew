@@ -7,7 +7,6 @@
 # don't add paths that are already present in the user's environment.
 original_path="$PATH"
 for dir in /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin; do
-    [ -d "$dir" ] || continue
     case ":$PATH:" in
         *":$dir:"*) ;;
         *) PATH="${PATH:+$PATH:}$dir" ;;
