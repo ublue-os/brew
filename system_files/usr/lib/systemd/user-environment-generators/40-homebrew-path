@@ -7,10 +7,13 @@
 # don't add paths that are already present in the user's environment.
 original_path="$PATH"
 for dir in /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin; do
+    # Skip directories already in PATH.
     case ":$PATH:" in
-        *":$dir:"*) ;;
-        *) PATH="${PATH:+$PATH:}$dir" ;;
+        *":$dir:"*) continue ;;
     esac
+
+    # Append the directory to PATH.
+    PATH="${PATH:+$PATH:}$dir"
 done
 
 if [ "$PATH" != "$original_path" ]; then
