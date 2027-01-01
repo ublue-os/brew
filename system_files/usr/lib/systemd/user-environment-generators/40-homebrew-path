@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# Don't expose user-owned Homebrew executables to a root user manager.
+[ "$(/usr/bin/id -u)" != 0 ] || exit 0
+
+# Run after systemd's environment.d generator. Keep system tools first and
+# don't add paths that are already present in the user's environment.
+original_path="$PATH"
+for dir in /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin; do
+    [ -d "$dir" ] || continue
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) PATH="${PATH:+$PATH:}$dir" ;;
+    esac
+done
+
+if [ "$PATH" != "$original_path" ]; then
+    printf 'PATH=%s\n' "$PATH"
+fi
