@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# Don't expose user-owned Homebrew executables to a root user manager.
+user_uid=$(/usr/bin/id -u) || exit 0
+[ "$user_uid" != 0 ] || exit 0
+
+# Only the installation owner should receive Homebrew paths automatically.
+brew_owner=$(/usr/bin/stat -Lc '%u' /home/linuxbrew/.linuxbrew 2>/dev/null) || exit 0
+[ "$user_uid" = "$brew_owner" ] || exit 0
+
+# Run after systemd's environment.d generator. Keep system tools first and
+# don't add paths that are already present in the user's environment.
+original_path="$PATH"
+for dir in /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin; do
+    # Skip directories already in PATH.
+    case ":$PATH:" in
+        *":$dir:"*) continue ;;
+    esac
+
+    # Append the directory to PATH.
+    PATH="${PATH:+$PATH:}$dir"
+done
+
+if [ "$PATH" != "$original_path" ]; then
+    # Escape backslashes and double quotes for systemd's environment-file parser.
+    escaped_path=$(printf '%s' "$PATH" | /usr/bin/sed 's/[\\"]/\\&/g') || exit 0
+    printf 'PATH="%s"\n' "$escaped_path"
+fi
