@@ -6,10 +6,13 @@ if [[ -z "${HOMEBREW_PREFIX:-}" && -d /home/linuxbrew/.linuxbrew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv | grep -Ev '\bPATH=')"
   HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/home/linuxbrew/.linuxbrew}"
   for brew_path in "${HOMEBREW_PREFIX}/bin" "${HOMEBREW_PREFIX}/sbin"; do
-    case ":${PATH}:" in
-      *":${brew_path}:"*) ;;
-      *) export PATH="${PATH:+${PATH}:}${brew_path}" ;;
+    # Skip directories already in PATH.
+    case ":$PATH:" in
+      *":$brew_path:"*) continue ;;
     esac
+
+    # Append the directory to PATH.
+    export PATH="${PATH:+$PATH:}$brew_path"
   done
   unset brew_path
 fi
